@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/white">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Putting Practice Games"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"
+        android:textColor="@color/black" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Around the World (Clock Drill)\nPutts from 3, 6, and 9 feet in a circle."
+                android:textSize="18sp"
+                android:padding="12dp"
+                android:textColor="@color/black"
+                android:background="#F0F0F0"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2. 21 Putting Game\nPoints for lag putting: 3 for in, 2 for 1ft, 1 for 3ft."
+                android:textSize="18sp"
+                android:padding="12dp"
+                android:textColor="@color/black"
+                android:background="#F0F0F0"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="3. Gate Drill\nSet up two tees slightly wider than putter head."
+                android:textSize="18sp"
+                android:padding="12dp"
+                android:textColor="@color/black"
+                android:background="#F0F0F0"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="4. Distance Control\n10, 20, 30, 40, 50 feet. Don't leave any short."
+                android:textSize="18sp"
+                android:padding="12dp"
+                android:textColor="@color/black"
+                android:background="#F0F0F0"
+                android:layout_marginBottom="8dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

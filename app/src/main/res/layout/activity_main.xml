@@ -4,29 +4,40 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:padding="24dp"
+    android:gravity="center"
     android:background="@color/white">
 
     <TextView
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Team Golf Scoreboard"
-        android:textSize="24sp"
+        android:text="College Golf App"
+        android:textSize="32sp"
         android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginBottom="24dp"
-        android:textColor="@color/black" />
+        android:textColor="@color/black"
+        android:layout_marginBottom="48dp" />
 
-    <ScrollView
+    <Button
+        android:id="@+id/btn_score_tracking"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="80dp"
+        android:text="Score Tracking (18 Holes)"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp" />
 
-        <LinearLayout
-            android:id="@+id/player_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
+    <Button
+        android:id="@+id/btn_putting_practice"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Practice Putting Games"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp" />
 
-    </ScrollView>
+    <Button
+        android:id="@+id/btn_golf_drills"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Golf Drills"
+        android:textSize="18sp" />
 
 </LinearLayout>
