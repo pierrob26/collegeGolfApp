@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:padding="24dp"
     android:gravity="center"
-    android:background="@color/golf_green">
+    android:background="@color/purple">
 
     <TextView
         android:layout_width="wrap_content"
@@ -24,7 +24,7 @@
         android:text="Score Tracking (18 Holes)"
         android:textSize="18sp"
         android:backgroundTint="@color/white"
-        android:textColor="@color/golf_green"
+        android:textColor="@color/purple"
         android:layout_marginBottom="16dp" />
 
     <Button
@@ -34,7 +34,7 @@
         android:text="Practice Putting Games"
         android:textSize="18sp"
         android:backgroundTint="@color/white"
-        android:textColor="@color/golf_green"
+        android:textColor="@color/purple"
         android:layout_marginBottom="16dp" />
 
     <Button
@@ -44,7 +44,7 @@
         android:text="Golf Drills"
         android:textSize="18sp"
         android:backgroundTint="@color/white"
-        android:textColor="@color/golf_green"
+        android:textColor="@color/purple"
         android:layout_marginBottom="16dp" />
 
     <Button
@@ -54,6 +54,6 @@
         android:text="Player &amp; Coach Profiles"
         android:textSize="18sp"
         android:backgroundTint="@color/white"
-        android:textColor="@color/golf_green" />
+        android:textColor="@color/purple" />
 
 </LinearLayout>
