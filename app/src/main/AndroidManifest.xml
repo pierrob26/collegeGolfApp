@@ -23,6 +23,7 @@
         <activity android:name=".ScoreTrackingActivity" />
         <activity android:name=".PuttingPracticeActivity" />
         <activity android:name=".GolfDrillsActivity" />
+        <activity android:name=".ProfilesActivity" />
     </application>
 
 </manifest>

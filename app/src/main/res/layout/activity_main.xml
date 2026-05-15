@@ -38,6 +38,14 @@
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:text="Golf Drills"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btn_profiles"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Player &amp; Coach Profiles"
         android:textSize="18sp" />
 
 </LinearLayout>
