@@ -1,12 +1,15 @@
 package com.example.collegegolfapp;
 
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
@@ -17,7 +20,7 @@ public class ScoreTrackingActivity extends AppCompatActivity {
     private List<Player> players;
     private int currentHoleIndex = 0;
     private TextView tvHoleNumber;
-    private TextView tvTotalScore;
+    private TextView tvTotalScoreSummary;
     private LinearLayout playerContainer;
 
     @Override
@@ -26,14 +29,15 @@ public class ScoreTrackingActivity extends AppCompatActivity {
         setContentView(R.layout.activity_score_tracking);
 
         tvHoleNumber = findViewById(R.id.tv_hole_number);
-        tvTotalScore = findViewById(R.id.tv_total_score);
+        tvTotalScoreSummary = findViewById(R.id.tv_total_score);
         playerContainer = findViewById(R.id.player_score_container);
         Button btnPrev = findViewById(R.id.btn_prev_hole);
         Button btnNext = findViewById(R.id.btn_next_hole);
+        Button btnAddPlayer = findViewById(R.id.btn_add_player);
 
         players = new ArrayList<>();
+        // Start with one player by default
         players.add(new Player("Player 1"));
-        players.add(new Player("Player 2"));
 
         updateUI();
 
@@ -50,6 +54,28 @@ public class ScoreTrackingActivity extends AppCompatActivity {
                 updateUI();
             }
         });
+
+        btnAddPlayer.setOnClickListener(v -> showAddPlayerDialog());
+    }
+
+    private void showAddPlayerDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Enter Player Name");
+
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_TEXT);
+        builder.setView(input);
+
+        builder.setPositiveButton("Add", (dialog, which) -> {
+            String name = input.getText().toString().trim();
+            if (!name.isEmpty()) {
+                players.add(new Player(name));
+                updateUI();
+            }
+        });
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+
+        builder.show();
     }
 
     private void updateUI() {
@@ -69,26 +95,47 @@ public class ScoreTrackingActivity extends AppCompatActivity {
             scoreText.setText(String.valueOf(player.getScore(currentHoleIndex)));
 
             btnMinus.setOnClickListener(v -> {
-                player.setScore(currentHoleIndex, player.getScore(currentHoleIndex) - 1);
+                int currentScore = player.getScore(currentHoleIndex);
+                player.setScore(currentHoleIndex, currentScore - 1);
                 scoreText.setText(String.valueOf(player.getScore(currentHoleIndex)));
-                updateTotal();
+                updateTotalSummary();
             });
 
             btnPlus.setOnClickListener(v -> {
-                player.setScore(currentHoleIndex, player.getScore(currentHoleIndex) + 1);
+                int currentScore = player.getScore(currentHoleIndex);
+                player.setScore(currentHoleIndex, currentScore + 1);
                 scoreText.setText(String.valueOf(player.getScore(currentHoleIndex)));
-                updateTotal();
+                updateTotalSummary();
+            });
+
+            // Long click to remove player
+            playerView.setOnLongClickListener(v -> {
+                new AlertDialog.Builder(this)
+                        .setTitle("Remove Player")
+                        .setMessage("Are you sure you want to remove " + player.getName() + "?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            players.remove(player);
+                            updateUI();
+                        })
+                        .setNegativeButton("No", null)
+                        .show();
+                return true;
             });
 
             playerContainer.addView(playerView);
         }
-        updateTotal();
+        updateTotalSummary();
     }
 
-    private void updateTotal() {
-        // Just show Player 1's total for now as an example
-        if (!players.isEmpty()) {
-            tvTotalScore.setText("Player 1 Total: " + players.get(0).getTotalScore());
+    private void updateTotalSummary() {
+        StringBuilder summary = new StringBuilder("Totals: ");
+        for (int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
+            summary.append(p.getName()).append(": ").append(p.getTotalScore());
+            if (i < players.size() - 1) {
+                summary.append(" | ");
+            }
         }
+        tvTotalScoreSummary.setText(summary.toString());
     }
 }
